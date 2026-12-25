@@ -26,6 +26,13 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "بررسی قیمت‌ها: هنوز راه‌اندازی نشده\n"
         "معاملات خودکار: غیرفعال"
     )
+async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "📊 قیمت‌های SoodBan\n\n"
+        "اتصال به صرافی‌ها: هنوز راه‌اندازی نشده\n"
+        "دریافت قیمت لحظه‌ای: در حال توسعه\n\n"
+        "به‌زودی قیمت‌ها و فرصت‌های آربیتراژ نمایش داده می‌شوند."
+    )
 def main():
     token = os.environ["BOT_TOKEN"]
 
