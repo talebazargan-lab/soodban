@@ -1,21 +1,37 @@
+import os
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
         "سلام! 🌟\n"
-        "به ربات SoodBan خوش آمدی.\n\n"
-        "من دستیار شناسایی فرصت‌های آربیتراژ هستم.\n"
-        "به‌زودی قیمت صرافی‌های ایرانی را بررسی می‌کنم."
+        "به SoodBan خوش آمدی!\n\n"
+        "ربات با موفقیت راه‌اندازی شد.\n"
+        "به‌زودی فرصت‌های آربیتراژ را بررسی می‌کنیم."
     )
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "دستورات ربات:\n"
-        "/start - شروع ربات\n"
+        "دستورات SoodBan:\n"
+        "/start - شروع\n"
+        "/help - راهنما\n"
         "/scan - بررسی فرصت‌ها\n"
         "/prices - مشاهده قیمت‌ها\n"
         "/status - وضعیت ربات"
     )
 
-print("SoodBan code is ready!")
+async def main():
+    token = os.environ["BOT_TOKEN"]
+
+    app = Application.builder().token(token).build()
+
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
+
+    print("SoodBan is running!")
+
+    await app.run_polling()
+
+if __name__ == "__main__":
+    import asyncio
+    asyncio.run(main())
