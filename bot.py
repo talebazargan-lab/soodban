@@ -29,7 +29,7 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
     )
 async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
         try:
-        response = requests.get(
+            response = requests.get(
             "https://apiv2.nobitex.ir/v3/orderbook/BTCIRT",
             timeout=10
         )
