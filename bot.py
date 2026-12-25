@@ -19,7 +19,13 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "/prices - مشاهده قیمت‌ها\n"
         "/status - وضعیت ربات"
     )
-
+    async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "وضعیت SoodBan: 🟢 فعال\n\n"
+        "اتصال ربات: برقرار\n"
+        "بررسی قیمت‌ها: هنوز راه‌اندازی نشده\n"
+        "معاملات خودکار: غیرفعال"
+    )
 def main():
     token = os.environ["BOT_TOKEN"]
 
@@ -27,6 +33,7 @@ def main():
 
     app.add_handler(CommandHandler("start", start))
     app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("status", status))
 
     print("SoodBan is running!")
 
