@@ -20,7 +20,7 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "/status - وضعیت ربات"
     )
 async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
-        await update.message.reply_text(
+    await update.message.reply_text(
         "وضعیت SoodBan: 🟢 فعال\n\n"
         "اتصال ربات: برقرار\n"
         "بررسی قیمت‌ها: هنوز راه‌اندازی نشده\n"
