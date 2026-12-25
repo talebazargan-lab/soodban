@@ -39,6 +39,9 @@ async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
         bids = data["bids"]
         asks = data["asks"]
 
+        if not bids or not asks:
+            raise ValueError("Order book is empty")
+
         buy_price = float(asks[0][0])
         sell_price = float(bids[0][0])
 
@@ -48,27 +51,8 @@ async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
             f"🔴 بهترین قیمت فروش: {sell_price:,.0f} ریال\n"
         )
 
-except Exception as e:
+    except Exception as e:
         print(f"Nobitex error: {e}")
-        message = "❌ دریافت قیمت از نوبیتکس ناموفق بود."
-
-    await update.message.reply_text(message)
-        response.raise_for_status()
-        data = response.json()
-
-        bids = data["bids"]
-        asks = data["asks"]
-
-        buy_price = float(asks[0][0])
-        sell_price = float(bids[0][0])
-
-        message = (
-            "📊 قیمت لحظه‌ای بیت‌کوین در نوبیتکس\n\n"
-            f"🟢 بهترین قیمت خرید: {buy_price:,.0f} ریال\n"
-            f"🔴 بهترین قیمت فروش: {sell_price:,.0f} ریال\n"
-        )
-
-    except Exception:
         message = "❌ دریافت قیمت از نوبیتکس ناموفق بود."
 
     await update.message.reply_text(message)
