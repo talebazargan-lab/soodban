@@ -54,9 +54,9 @@ async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception as e:
         print(f"Nobitex error: {e}")
         message = "❌ دریافت قیمت از نوبیتکس ناموفق بود."
+    await update.message.reply_text(message)
 
 
-async def wallex_prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def wallex_prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
         response = requests.get(
