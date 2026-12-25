@@ -28,11 +28,31 @@ async def status(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "معاملات خودکار: غیرفعال"
     )
 async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
-        try:
-            response = requests.get(
+    try:
+        response = requests.get(
             "https://apiv2.nobitex.ir/v3/orderbook/BTCIRT",
             timeout=10
         )
+        response.raise_for_status()
+        data = response.json()
+
+        bids = data["bids"]
+        asks = data["asks"]
+
+        buy_price = float(asks[0][0])
+        sell_price = float(bids[0][0])
+
+        message = (
+            "📊 قیمت لحظه‌ای بیت‌کوین در نوبیتکس\n\n"
+            f"🟢 بهترین قیمت خرید: {buy_price:,.0f} ریال\n"
+            f"🔴 بهترین قیمت فروش: {sell_price:,.0f} ریال\n"
+        )
+
+except Exception as e:
+        print(f"Nobitex error: {e}")
+        message = "❌ دریافت قیمت از نوبیتکس ناموفق بود."
+
+    await update.message.reply_text(message)
         response.raise_for_status()
         data = response.json()
 
