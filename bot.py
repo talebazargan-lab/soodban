@@ -93,6 +93,7 @@ def main():
     app.add_handler(CommandHandler("help", help_command))
     app.add_handler(CommandHandler("status", status))
     app.add_handler(CommandHandler("prices", prices))
+    app.add_handler(CommandHandler("wallex", wallex_prices))
     print("SoodBan is running!")
 
     app.run_polling()
