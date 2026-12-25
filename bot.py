@@ -56,7 +56,7 @@ async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
         message = "❌ دریافت قیمت از نوبیتکس ناموفق بود."
 
 
- await update.message.reply_text(message)
+async def wallex_prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def wallex_prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
         response = requests.get(
