@@ -20,7 +20,7 @@ async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "/status - وضعیت ربات"
     )
 
-async def main():
+def main():
     token = os.environ["BOT_TOKEN"]
 
     app = Application.builder().token(token).build()
@@ -30,8 +30,7 @@ async def main():
 
     print("SoodBan is running!")
 
-    await app.run_polling()
+    app.run_polling()
 
 if __name__ == "__main__":
-    import asyncio
-    asyncio.run(main())
+    main()
