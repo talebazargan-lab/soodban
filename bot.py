@@ -55,6 +55,34 @@ async def prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
         print(f"Nobitex error: {e}")
         message = "❌ دریافت قیمت از نوبیتکس ناموفق بود."
 
+
+ await update.message.reply_text(message)
+async def wallex_prices(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    try:
+        response = requests.get(
+            "https://api.wallex.ir/v1/depth?symbol=BTCTMN",
+            timeout=10
+        )
+        response.raise_for_status()
+        data = response.json()
+
+        result = data["result"]
+        asks = result["ask"]
+        bids = result["bid"]
+
+        buy_price = float(asks[0]["price"])
+        sell_price = float(bids[0]["price"])
+
+        message = (
+            "📊 قیمت بیت‌کوین در والکس\n\n"
+            f"🟢 قیمت خرید ما: {buy_price:,.0f} تومان\n"
+            f"🔴 قیمت فروش ما: {sell_price:,.0f} تومان"
+        )
+
+    except Exception as e:
+        print(f"Wallex error: {e}")
+        message = "❌ دریافت قیمت از والکس ناموفق بود."
+
     await update.message.reply_text(message)
 def main():
     token = os.environ["BOT_TOKEN"]
